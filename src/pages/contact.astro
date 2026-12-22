@@ -2,6 +2,7 @@
 import Layout from '../layouts/Layout.astro';
 
 const email = 'abhishekparpala@gmail.com';
+const submitted = Astro.url.searchParams.get('success') === 'true';
 ---
 
 <Layout
@@ -11,19 +12,37 @@ const email = 'abhishekparpala@gmail.com';
   <Fragment slot="hero"></Fragment>
 
   <main class="contact-page">
-    <section class="contact-hero">
+    <section class="contact-form-section" aria-labelledby="contact-form-title">
       <span class="eyebrow">CONTACT</span>
-      <h1>Let's talk about <span>search visibility.</span></h1>
-      <p>Interested in an SEO, organic growth, or search marketing opportunity? I'd be glad to connect and share how my experience could support your team.</p>
-    </section>
+      <h1 id="contact-form-title">Want to <span>Chat?</span></h1>
+      <p>For all partnerships, enquiries or hellos, please leave a message below.</p>
+      {submitted && (
+        <p class="form-success" role="status">Thank you. Your message has been sent.</p>
+      )}
 
-    <section class="contact-method" aria-labelledby="email-heading">
-      <div>
-        <span class="eyebrow">EMAIL</span>
-        <h2 id="email-heading">Email me</h2>
-        <a class="email-address" href={`mailto:${email}`}>{email}</a>
-      </div>
-      <a class="button" href={`mailto:${email}`}>Discuss an opportunity <span aria-hidden="true">↗</span></a>
+      <form class="contact-form" action="https://formsubmit.co/abhishekparpala@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New website query">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://abhishekparpala.com/contact?success=true">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <label for="name">Name</label>
+        <input id="name" name="name" type="text" placeholder="Abhishek Parpala" autocomplete="name" required>
+
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="abhishekparpala@gmail.com" autocomplete="email" required>
+
+        <label for="website">Website</label>
+        <input id="website" name="website" type="url" placeholder="https://" autocomplete="url">
+
+        <label for="details">Details</label>
+        <textarea id="details" name="details" rows="5" placeholder="What's your query in regards to?" required></textarea>
+
+        <button type="submit" class="send-button">Send</button>
+      </form>
+
+      <p class="work-inquiry">Want to work with me? <a href={`mailto:${email}`}>Submit a query here.</a></p>
     </section>
 
     <section class="elsewhere" aria-labelledby="elsewhere-heading">
@@ -40,14 +59,16 @@ const email = 'abhishekparpala@gmail.com';
 
 <style>
   .contact-page {
-    max-width: 900px;
+    max-width: 1000px;
     margin: 0 auto;
     padding: 0 1.5rem 6rem;
   }
 
-  .contact-hero {
+  .contact-form-section {
     max-width: 760px;
-    padding: 5rem 0 3.5rem;
+    margin: 0 auto;
+    padding: 5rem 0 0;
+    text-align: center;
   }
 
   .eyebrow {
@@ -69,85 +90,130 @@ const email = 'abhishekparpala@gmail.com';
     margin-top: 0;
   }
 
-  .contact-hero h1 {
-    max-width: 700px;
-    margin: 0.6rem 0 1rem;
+  .contact-form-section h1 {
+    margin: 1.25rem 0 1.25rem;
     font-size: clamp(2.4rem, 5vw, 4rem);
     line-height: 1.06;
     letter-spacing: -0.055em;
   }
 
-  .contact-hero h1 span {
+  .contact-form-section h1 span {
     color: #5942dc;
   }
 
-  .contact-hero p {
-    max-width: 680px;
-    margin-bottom: 0;
+  .contact-form-section > p {
+    margin-bottom: 2.5rem;
     color: #5f5b6d;
     font-size: 1.1rem;
     line-height: 1.7;
   }
 
-  .contact-method {
+  .contact-form {
     display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    padding: 2.5rem;
+    flex-direction: column;
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 1.25rem 1.5rem 1.5rem;
     border: 1px solid #e9e6f3;
-    border-radius: 22px;
-    background:
-      radial-gradient(circle at 100% 0, rgb(112 84 245 / 9%), transparent 34%),
-      linear-gradient(135deg, #fff, #faf9ff);
+    border-radius: 18px;
+    background: #fff;
     box-shadow: 0 18px 42px rgb(34 25 78 / 5%);
+    text-align: left;
   }
 
-  .contact-method h2,
-  .elsewhere h2 {
-    margin: 0.55rem 0 0.5rem;
-    font-size: clamp(1.7rem, 3vw, 2.2rem);
-    line-height: 1.2;
+  .contact-form label {
+    margin: 0.75rem 0 0.25rem;
+    color: #343044;
+    font-size: 0.88rem;
+    font-weight: 700;
   }
 
-  .email-address {
-    color: #5138d6;
-    font-size: 1.05rem;
-    font-weight: 600;
-    overflow-wrap: anywhere;
+  .contact-form input,
+  .contact-form textarea {
+    width: 100%;
+    border: 0;
+    border-radius: 0;
+    border-bottom: 1px solid #e4e1ec;
+    background: transparent;
+    color: #19162a;
+    font: inherit;
   }
 
-  .button {
+  .contact-form input {
+    min-height: 44px;
+  }
+
+  .contact-form textarea {
+    min-height: 125px;
+    resize: vertical;
+  }
+
+  .contact-form input::placeholder,
+  .contact-form textarea::placeholder {
+    color: #a09baa;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    outline: none;
+    border-bottom-color: #5138d6;
+  }
+
+  .send-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex: 0 0 auto;
+    width: 112px;
     min-height: 44px;
-    padding: 0.75rem 1.35rem;
-    gap: 0.5rem;
+    margin: 1.25rem auto 0;
+    border: 0;
     border-radius: 12px;
     background: #19162a;
     color: white;
     font-size: 0.95rem;
     font-weight: 600;
-    text-decoration: none;
-    white-space: nowrap;
+    cursor: pointer;
     transition: background 150ms ease, transform 150ms ease;
   }
 
-  .button:hover {
+  .send-button:hover {
     transform: translateY(-2px);
     background: #5138d6;
   }
 
-  .button:focus-visible,
+  .send-button:focus-visible,
   .social-links a:focus-visible {
     outline: 2px solid #725de8;
     outline-offset: 3px;
   }
 
+  .work-inquiry {
+    margin: 1.25rem 0 0;
+  }
+
+  .work-inquiry a {
+    color: #5138d6;
+  }
+
+  .form-success {
+    max-width: 680px;
+    margin: 0 auto 1.25rem !important;
+    padding: 0.75rem 1rem;
+    border: 1px solid #cfe9d7;
+    border-radius: 10px;
+    background: #f1faf4;
+    color: #28703b;
+    font-size: 0.95rem !important;
+  }
+
   .elsewhere {
     padding: 4rem 0 0;
+  }
+
+  .elsewhere h2 {
+    margin: 0.55rem 0 0.5rem;
+    font-size: clamp(1.7rem, 3vw, 2.2rem);
+    line-height: 1.2;
   }
 
   .social-links {
@@ -186,23 +252,16 @@ const email = 'abhishekparpala@gmail.com';
       padding: 0 1rem 4rem;
     }
 
-    .contact-hero {
-      padding: 3.5rem 0 2.75rem;
+    .contact-form-section {
+      padding: 3.5rem 0 0;
     }
 
-    .contact-hero p {
+    .contact-form-section > p {
       font-size: 1rem;
     }
 
-    .contact-method {
-      align-items: stretch;
-      flex-direction: column;
-      padding: 1.6rem 1.25rem;
-    }
-
-    .button {
-      width: 100%;
-      white-space: normal;
+    .contact-form {
+      padding: 1rem 1.1rem 1.25rem;
     }
 
     .elsewhere {
@@ -215,12 +274,12 @@ const email = 'abhishekparpala@gmail.com';
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .button,
+    .send-button,
     .social-links a {
       transition: none;
     }
 
-    .button:hover,
+    .send-button:hover,
     .social-links a:hover {
       transform: none;
     }
