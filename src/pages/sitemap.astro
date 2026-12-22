@@ -1,7 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
 import Layout from '../layouts/Layout.astro';
-import projects from '../data/projects';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
@@ -10,7 +9,6 @@ const posts = (await getCollection('blog')).sort(
 const pageLinks = [
   { title: 'Home', href: '/' },
   { title: 'About', href: '/about/' },
-  { title: 'Work', href: '/work/' },
   { title: 'Blog', href: '/blog/' },
   { title: 'Contact', href: '/contact/' },
 ];
@@ -24,7 +22,7 @@ const legalLinks = [
 
 <Layout
   title="Sitemap | Abhishek Parpala"
-  description="Browse all pages, projects, and articles on Abhishek Parpala's website."
+  description="Browse the main pages and articles on Abhishek Parpala's website."
 >
   <Fragment slot="hero" />
 
@@ -32,22 +30,13 @@ const legalLinks = [
     <header class="sitemap-header">
       <p class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span> Sitemap</p>
       <h1>Website sitemap</h1>
-      <p>Browse the main pages, projects, and articles on this site.</p>
+      <p>Browse the main pages and articles on this site.</p>
     </header>
 
     <section class="sitemap-section" aria-labelledby="pages-heading">
       <h2 id="pages-heading">Home <span aria-hidden="true">›</span> Pages</h2>
       <ul>
         {pageLinks.map((page) => <li><a href={page.href}>{page.title}</a></li>)}
-      </ul>
-    </section>
-
-    <section class="sitemap-section" aria-labelledby="projects-heading">
-      <h2 id="projects-heading">Home <span aria-hidden="true">›</span> Work</h2>
-      <ul>
-        {projects.map((project) => (
-          <li><a href={`/work/${project.id}/`}>{project.title}</a></li>
-        ))}
       </ul>
     </section>
 
