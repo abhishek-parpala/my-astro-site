@@ -78,6 +78,14 @@ const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
       result.textContent = 'Sending your message...';
       submitButton.disabled = true;
 
+      const accessKey = form.querySelector<HTMLInputElement>('[name="access_key"]')?.value.trim();
+      if (!accessKey) {
+        result.dataset.state = 'error';
+        result.textContent = 'The contact form is not configured yet. Please email us directly.';
+        submitButton.disabled = false;
+        return;
+      }
+
       try {
         const response = await fetch('https://api.web3forms.com/submit', {
           method: 'POST',
@@ -102,7 +110,9 @@ const web3FormsAccessKey = import.meta.env.PUBLIC_WEB3FORMS_ACCESS_KEY ?? '';
       } catch (error) {
         console.error('Unable to submit the contact form.', error);
         result.dataset.state = 'error';
-        result.textContent = 'We could not send your message. Please try again or email us directly.';
+        result.textContent = error instanceof Error && error.message
+          ? `We could not send your message: ${error.message}`
+          : 'We could not send your message. Please try again or email us directly.';
       } finally {
         submitButton.disabled = false;
       }
