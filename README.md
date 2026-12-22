@@ -41,6 +41,10 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## Contact form
+
+The contact form uses Web3Forms. Set `PUBLIC_WEB3FORMS_ACCESS_KEY` in `.env` for local development; copy `.env.example` as a starting point. Configure the same variable in your deployment environment to enable submissions in production. The access key is intended for frontend use by Web3Forms.
+
 ## 👀 Want to learn more?
 
 Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
