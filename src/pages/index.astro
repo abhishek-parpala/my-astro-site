@@ -129,24 +129,25 @@ const featuredPost = posts[0];
     <section class="about" id="about">
       <div class="about-content">
         <div class="about-intro">
-          <span class="eyebrow">ABOUT ME</span>
-          <h2>Hi, I'm <span class="about-name">Abhishek</span> Parpala.</h2>
+          <h2>Hi, I'm <span class="about-name">Abhishek Parpala</span>.</h2>
           <div class="about-image">
             <img src="/images/abhishek-about.png" alt="Abhishek Parpala" loading="lazy" />
           </div>
         </div>
         <div class="about-copy">
           <p>
-            I'm an SEO professional with a hands-on background in organic search, content operations, and off-page SEO.
+            I've worked in traditional SEO since 2022, and today I work at an AI SEO agency, living and breathing how search is evolving. Whether you call it AEO, GEO, or AI SEO, the core job is the same: building real brand authority.
           </p>
           <p>
-            I've been working in SEO since 2022, gaining practical experience across different aspects of search marketing.
+            SEO used to be about ranking for keywords and winning blue links. Today, Google sends less traffic for top-of-funnel searches, and buyers increasingly turn to LLMs for direct answers and recommendations.
           </p>
           <p>
-            Over the years, my interest has grown beyond traditional rankings. I'm particularly interested in how search is evolving, how AI is changing discovery, and what businesses can do to remain visible.
+            My approach focuses on two things:
           </p>
-          <p>Today, I focus on combining SEO fundamentals with content strategy, authority building, and AI Search to create stronger organic visibility.</p>
-          <p>I believe good SEO starts with understanding people, not just search engines.</p>
+          <ul>
+            <li>Capturing high-intent demand by targeting bottom-of-funnel keywords that actually convert</li>
+            <li>Building off-site consensus through third-party listicles, brand mentions, and authority signals, so AI engines have more reason to trust and recommend your business</li>
+          </ul>
           <div class="about-cta">
             <a href="/about">Learn more about me</a>
           </div>
@@ -790,13 +791,13 @@ const featuredPost = posts[0];
   }
 
   .about-intro h2 {
-    margin: 0.75rem 0 0.65rem;
+    margin: 0 0 0.65rem;
     font-size: clamp(2rem, 4vw, 3rem);
     line-height: 1.08;
     letter-spacing: -0.05em;
   }
 
-  .about-intro h2 .about-name {
+  .about-name {
     margin-left: 0.12em;
   }
 
@@ -835,6 +836,15 @@ const featuredPost = posts[0];
 
   .about-copy p {
     margin: 0 0 1.15rem;
+  }
+
+  .about-copy ul {
+    margin: 0 0 1.15rem;
+    padding-left: 1.25rem;
+  }
+
+  .about-copy li + li {
+    margin-top: 0.75rem;
   }
 
   .about-cta {
