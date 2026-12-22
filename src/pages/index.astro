@@ -129,7 +129,7 @@ const featuredPost = posts[0];
     <section class="about" id="about">
       <div class="about-content">
         <div class="about-intro">
-          <h2>Hi, I'm <span class="about-name">Abhishek Parpala</span>.</h2>
+          <h2><span class="about-greeting">Hi, I'm</span> <span class="about-name">Abhishek Parpala.</span></h2>
           <div class="about-image">
             <img src="/images/abhishek-about.png" alt="Abhishek Parpala" loading="lazy" />
           </div>
@@ -790,15 +790,34 @@ const featuredPost = posts[0];
     box-shadow: 0 12px 32px rgb(31 24 68 / 8%);
   }
 
+  .about-intro {
+    align-self: start;
+  }
+
   .about-intro h2 {
     margin: 0 0 0.65rem;
-    font-size: clamp(2rem, 4vw, 3rem);
-    line-height: 1.08;
-    letter-spacing: -0.05em;
+    font-size: clamp(2rem, 4.5vw, 3.4rem);
+    line-height: 1.04;
+    letter-spacing: -0.055em;
   }
 
   .about-name {
     margin-left: 0.12em;
+  }
+
+  @media (min-width: 701px) {
+    .about-intro h2 {
+      text-align: left;
+    }
+
+    .about-greeting,
+    .about-name {
+      display: block;
+    }
+
+    .about-name {
+      margin-left: 0;
+    }
   }
 
   .about-tagline {
