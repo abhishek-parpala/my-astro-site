@@ -1,0 +1,168 @@
+---
+import { getCollection } from 'astro:content';
+import Layout from '../layouts/Layout.astro';
+import projects from '../data/projects';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.publishDate.valueOf() - a.data.publishDate.valueOf()
+);
+
+const pageLinks = [
+  { title: 'Home', href: '/' },
+  { title: 'About', href: '/about/' },
+  { title: 'Work', href: '/work/' },
+  { title: 'Blog', href: '/blog/' },
+  { title: 'Contact', href: '/contact/' },
+];
+
+const legalLinks = [
+  { title: 'Terms and Conditions', href: '/terms-and-conditions/' },
+  { title: 'Privacy Policy', href: '/privacy-policy/' },
+  { title: 'Disclaimer', href: '/disclaimer/' },
+];
+---
+
+<Layout
+  title="Sitemap | Abhishek Parpala"
+  description="Browse all pages, projects, and articles on Abhishek Parpala's website."
+>
+  <Fragment slot="hero" />
+
+  <main class="sitemap">
+    <header class="sitemap-header">
+      <p class="breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span> Sitemap</p>
+      <h1>Website sitemap</h1>
+      <p>Browse the main pages, projects, and articles on this site.</p>
+    </header>
+
+    <section class="sitemap-section" aria-labelledby="pages-heading">
+      <h2 id="pages-heading">Home <span aria-hidden="true">›</span> Pages</h2>
+      <ul>
+        {pageLinks.map((page) => <li><a href={page.href}>{page.title}</a></li>)}
+      </ul>
+    </section>
+
+    <section class="sitemap-section" aria-labelledby="projects-heading">
+      <h2 id="projects-heading">Home <span aria-hidden="true">›</span> Work</h2>
+      <ul>
+        {projects.map((project) => (
+          <li><a href={`/work/${project.id}/`}>{project.title}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="sitemap-section" aria-labelledby="articles-heading">
+      <h2 id="articles-heading">Home <span aria-hidden="true">›</span> Blog</h2>
+      <ul>
+        {posts.map((post) => (
+          <li><a href={`/blog/${post.id}/`}>{post.data.title}</a></li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="sitemap-section" aria-labelledby="legal-heading">
+      <h2 id="legal-heading">Home <span aria-hidden="true">›</span> Legal</h2>
+      <ul>
+        {legalLinks.map((page) => <li><a href={page.href}>{page.title}</a></li>)}
+      </ul>
+    </section>
+
+    <p class="xml-link"><a href="/sitemap-index.xml">View the XML sitemap for search engines</a></p>
+  </main>
+</Layout>
+
+<style>
+  .sitemap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 5rem;
+  }
+
+  .sitemap-header {
+    margin-bottom: 2.5rem;
+  }
+
+  .breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin: 0 0 1.25rem;
+    color: #777285;
+    font-size: 0.9rem;
+  }
+
+  .breadcrumb a {
+    color: #5138d6;
+    text-decoration: none;
+  }
+
+  .breadcrumb a:hover,
+  .sitemap-section a:hover,
+  .xml-link a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .sitemap-header h1 {
+    margin: 0 0 0.6rem;
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    letter-spacing: -0.04em;
+    line-height: 1.15;
+  }
+
+  .sitemap-header > p:last-child {
+    margin: 0;
+    color: #625e70;
+  }
+
+  .sitemap-section {
+    margin-top: 2.25rem;
+  }
+
+  .sitemap-section h2 {
+    margin: 0 0 0.7rem;
+    font-size: clamp(1.25rem, 3vw, 1.65rem);
+    line-height: 1.3;
+  }
+
+  .sitemap-section h2 span {
+    color: #9993a8;
+    font-weight: 400;
+  }
+
+  .sitemap-section ul {
+    margin: 0;
+    padding-left: 1.35rem;
+  }
+
+  .sitemap-section li {
+    padding: 0.18rem 0;
+  }
+
+  .sitemap-section a,
+  .xml-link a {
+    color: #5138d6;
+    text-decoration: none;
+  }
+
+  .xml-link {
+    margin-top: 2.5rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid #eceaf3;
+    font-size: 0.9rem;
+  }
+
+  @media (max-width: 600px) {
+    .sitemap {
+      padding: 2.5rem 1rem 4rem;
+    }
+
+    .sitemap-header {
+      margin-bottom: 2rem;
+    }
+
+    .sitemap-section {
+      margin-top: 1.8rem;
+    }
+  }
+</style>
